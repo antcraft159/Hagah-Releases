@@ -133,7 +133,7 @@
     </p>
   </header>
 
-  <a id="dl" class="btn" href="https://github.com/antcraft159/Hagah-Releases/releases" aria-disabled="true">
+  <a id="dl" class="btn" href="https://github.com/antcraft159/Hagah-Releases/releases/latest/download/Hagah-android.apk" aria-disabled="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
     <span id="dl-label">최신판 확인 중…</span>
   </a>
@@ -230,7 +230,7 @@
 
 <script>
 // 홈(index.html)의 Android 탭과 같은 규칙: Hagah-android.apk 가 있는 가장 새 릴리스로 단추를 잇는다.
-// 아직 어느 릴리스에도 없으면 '준비 중', API 를 못 읽으면 릴리스 페이지로 보낸다
+// 아직 어느 릴리스에도 없으면 '준비 중', API 를 못 읽으면 최신 릴리스의 파일로 곧장 잇는다
 (function () {
   var REPO = "antcraft159/Hagah-Releases";
   var FILE = "Hagah-android.apk";
@@ -266,8 +266,10 @@
     })
     .catch(function () {
       dl.removeAttribute("aria-disabled");
-      label.textContent = "내려받기 페이지로 가기";
-      note.textContent = "맨 위 릴리스의 Assets 에서 " + FILE + " 를 받아 주세요.";
+      // 목록을 못 읽었다(API 한도 등). 최신 릴리스의 파일로 곧장 잇는다
+      dl.href = "https://github.com/" + REPO + "/releases/latest/download/" + FILE;
+      label.textContent = "Android용 내려받기";
+      note.textContent = "와이파이에서 받는 것이 좋습니다.";
     });
 })();
 </script>

@@ -495,11 +495,13 @@
     h1 { font-size: 2.9rem; }
     .btn { width: 100%; min-width: 0; }
     .tabs { display: flex; width: 100%; }
-    .tab { flex: 1; padding: 8px 6px; font-size: .8rem; white-space: normal; line-height: 1.3; }
+    /* 글 길이대로 나눠 네 탭을 한 줄에. 아주 좁으면 '시리즈' 를 뺀다 */
+    .tab { flex: 1 1 auto; padding: 8px 4px; font-size: .8rem; }
     .tab svg { display: none; }
     :root { --wide-gutter: 22px; } /* 폰에서는 넓은 그림 여백을 줄인다 */
     main { padding: 64px 30px; }
   }
+  @media (max-width: 380px) { .tab-long { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     .rise { animation: none; opacity: 1; transform: none; }
     .btn { transition: none; }
@@ -733,7 +735,7 @@
       </button>
       <button type="button" class="tab" role="tab" id="tab-mac-arm" aria-controls="panel-mac-arm" aria-selected="false" tabindex="-1">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="1.6"/><path d="M8 20h8M12 16.5V20"/></svg>
-        Mac · M 시리즈
+        Mac · M<span class="tab-long"> 시리즈</span>
       </button>
       <button type="button" class="tab" role="tab" id="tab-mac-intel" aria-controls="panel-mac-intel" aria-selected="false" tabindex="-1">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="1.6"/><path d="M8 20h8M12 16.5V20"/></svg>
@@ -747,7 +749,7 @@
     <p class="mobile-note">iOS는 준비하고 있습니다.</p>
 
     <div class="panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win">
-      <a id="dl" class="btn" href="https://github.com/antcraft159/Hagah-Releases/releases" aria-disabled="true">
+      <a id="dl" class="btn" href="https://github.com/antcraft159/Hagah-Releases/releases/latest/download/Hagah-win-Setup.exe" aria-disabled="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         <span id="dl-label">최신판 확인 중…</span>
       </a>
@@ -816,7 +818,7 @@
     </div>
 
     <div class="panel" id="panel-mac-arm" role="tabpanel" aria-labelledby="tab-mac-arm" hidden>
-      <a id="dl-mac-arm" class="btn" href="https://github.com/antcraft159/Hagah-Releases/releases" aria-disabled="true">
+      <a id="dl-mac-arm" class="btn" href="https://github.com/antcraft159/Hagah-Releases/releases/latest/download/Hagah-osx-arm64.dmg" aria-disabled="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         <span id="dl-label-mac-arm">최신판 확인 중…</span>
       </a>
@@ -831,7 +833,7 @@
     </div>
 
     <div class="panel" id="panel-mac-intel" role="tabpanel" aria-labelledby="tab-mac-intel" hidden>
-      <a id="dl-mac-intel" class="btn" href="https://github.com/antcraft159/Hagah-Releases/releases" aria-disabled="true">
+      <a id="dl-mac-intel" class="btn" href="https://github.com/antcraft159/Hagah-Releases/releases/latest/download/Hagah-osx-x64.dmg" aria-disabled="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         <span id="dl-label-mac-intel">최신판 확인 중…</span>
       </a>
@@ -847,7 +849,7 @@
 
     <!-- 플레이스토어 밖 APK 라 브라우저 · Play 프로텍트 경고와 '출처를 알 수 없는 앱' 허용을 한 번 거친다 -->
     <div class="panel" id="panel-android" role="tabpanel" aria-labelledby="tab-android" hidden>
-      <a id="dl-android" class="btn" href="https://github.com/antcraft159/Hagah-Releases/releases" aria-disabled="true">
+      <a id="dl-android" class="btn" href="https://github.com/antcraft159/Hagah-Releases/releases/latest/download/Hagah-android.apk" aria-disabled="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         <span id="dl-label-android">최신판 확인 중…</span>
       </a>
@@ -990,6 +992,9 @@
 
   if (/Android/i.test(navigator.userAgent)) {
     select(document.getElementById("tab-android"), false);
+  } else if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && "ontouchend" in document)) {
+    // 아이폰 · 아이패드에는 받을 것이 없다. 아래 단추가 이 기기용이 아님을 먼저 알린다
+    document.querySelector(".mobile-note").textContent = "아이폰 · 아이패드용은 준비하고 있습니다. 아래는 컴퓨터 · Android용입니다.";
   } else if (/Macintosh/.test(navigator.userAgent) && !("ontouchend" in document)) {
     select(document.getElementById("tab-mac-arm"), false);
   }
@@ -1043,9 +1048,11 @@
       return;
     }
     dl.removeAttribute("aria-disabled");
+    // 목록을 못 읽었다(API 한도 등). 최신 릴리스의 그 파일로 곧장 잇는다 — 판 번호 · 크기만 못 보인다
     if (!latest) {
-      label.textContent = "내려받기 페이지로 가기";
-      chips(meta, [{ text: "맨 위 릴리스의 Assets 에서 " + t.file + " 를 받아 주세요.", cls: "plain" }]);
+      dl.href = "https://github.com/" + REPO + "/releases/latest/download/" + t.file;
+      label.textContent = t.label;
+      chips(meta, [{ text: t.os, cls: "plain" }]);
       return;
     }
     var asset = latest.assets.find(function (a) { return a.name === t.file; });
@@ -1106,7 +1113,7 @@
       TARGETS.forEach(function (t) { fill(t, list); });
     })
     .catch(function () {
-      // API 한도(시간당 60회) 초과 등 — 릴리스 페이지로 보낸다
+      // API 한도(IP 마다 시간당 60회 — 통신사망 · 공용 와이파이는 여럿이 나눠 써 금방 찬다) 초과 등 — 최신판 파일로 곧장 잇는다
       TARGETS.forEach(function (t) { fill(t, null); });
     });
 })();
